@@ -1,8 +1,8 @@
-import com.hmdp.entity.Shop;
-import com.hmdp.mapper.ShopMapper;
-import com.hmdp.service.IShopService;
-import com.hmdp.utils.CachaClient;
-import com.hmdp.utils.RedisIdWorker;
+import cn.uestc.dianyouxuan.entity.CampusService;
+import cn.uestc.dianyouxuan.mapper.CampusServiceMapper;
+import cn.uestc.dianyouxuan.service.ICampusServiceAppService;
+import cn.uestc.dianyouxuan.utils.CachaClient;
+import cn.uestc.dianyouxuan.utils.RedisIdWorker;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,15 +13,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-import static com.hmdp.utils.RedisConstants.CACHE_SHOP_KEY;
+import static cn.uestc.dianyouxuan.utils.RedisConstants.CACHE_CAMPUS_SERVICE_KEY;
 
-@SpringBootTest(classes = com.hmdp.HmDianPingApplication.class)
+@SpringBootTest(classes = cn.uestc.dianyouxuan.DianYouXuanCampusApplication.class)
 public class Warm {
 
     @Resource
     private CachaClient cachaClient;
     @Resource
-    private IShopService shopService;
+    private ICampusServiceAppService campusServiceAppService;
 
     @Resource
     private RedisIdWorker redisIdWorker;
@@ -30,9 +30,9 @@ public class Warm {
 
     @Test
     public void warm() {
-        Shop shop = shopService.getById(1);
+        CampusService shop = campusServiceAppService.getById(1);
         if (shop != null) {
-            cachaClient.setWithLogicalExpire(CACHE_SHOP_KEY + 1L, shop, 10L, TimeUnit.SECONDS);
+            cachaClient.setWithLogicalExpire(CACHE_CAMPUS_SERVICE_KEY + 1L, shop, 10L, TimeUnit.SECONDS);
         }
     }
 
@@ -57,3 +57,9 @@ public class Warm {
     }
 
 }
+
+
+
+
+
+

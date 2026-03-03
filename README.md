@@ -1,31 +1,24 @@
-# 代码使用说明(本项目来自b站[黑马程序员](https://space.bilibili.com/37974444)[redis教程](https://www.bilibili.com/video/BV1cr4y1671t)，仅供参考)
+# 鐢典紭閫夛紙UESTC 鏍″洯鏈嶅姟骞冲彴锛?
+鐢典紭閫夋槸闈㈠悜楂樻牎鍦烘櫙鐨勬湰鍦扮敓娲讳笌鏈嶅姟鑱氬悎鍚庣锛岃仛鐒︹€滄牎鍥晢鎴锋湇鍔?+ 鍐呭绀惧尯 + 娲诲姩鎶㈣喘鈥濅笁绫昏兘鍔涳紝鏀寔瀛︾敓蹇€熷彂鐜版湇鍔°€佸弬涓庢椿鍔ㄣ€佹矇娣€鍙ｇ鍐呭銆?
+## 鎶€鏈爤
+- `Spring Boot 2.7` + `MyBatis-Plus`
+- `MySQL`锛堜笟鍔℃暟鎹級
+- `Redis`锛堢櫥褰曟€併€佺紦瀛樸€佸垎甯冨紡閿併€丼tream 娑堟伅娴侊級
+- `Redisson`锛堝苟鍙戞帶鍒讹級
 
-项目代码包含2个分支：
-- master : 主分支，包含完整版代码，作为大家的编码参考使用
-- init : 初始化分支，实战篇的初始代码，建议大家以这个分支作为自己开发的基础代码
-- 前端资源在src/main/resources/nginx-1.18.0下
+## 鏍稿績浜偣
+- 楠岃瘉鐮佺櫥褰曪細浣跨敤 Redis 淇濆瓨楠岃瘉鐮佷笌鐧诲綍鎬侊紝闄嶄綆鏁版嵁搴撳帇鍔涖€?- 缂撳瓨娌荤悊锛氬疄鐜扮紦瀛樼┛閫忥紙绌哄€肩紦瀛橈級銆佸嚮绌匡紙浜掓枼閿?閫昏緫杩囨湡锛夈€侀洩宕╋紙TTL 鍒嗘暎锛夐槻鎶ょ瓥鐣ャ€?- 闃茶秴鍗栵細娲诲姩涓嬪崟閾捐矾閫氳繃 Lua + Redis 鍒嗗竷寮忛攣淇濊瘉鍘熷瓙鏍￠獙涓庢墸鍑忋€?- 寮傛鍓婂嘲锛氬熀浜?Redis Stream 闃诲闃熷垪 + 绾跨▼姹犲紓姝ュ垱寤鸿鍗曪紝瑙ｈ€︿笅鍗曟帴鍙ｃ€?- 杩愯惀鐪嬫澘锛氭柊澧?`GET /campus-admin/overview` 鑱氬悎鐢ㄦ埛銆佹湇鍔°€佸笘瀛愩€佸綋鏃ヨ鍗曟寚鏍囥€?
+## 鐩綍缁撴瀯
+- `src/main/java/cn/uestc/dianyouxuan`锛氫富浠ｇ爜
+- `src/main/resources/application.yaml`锛氳繍琛岄厤缃?- `src/main/resources/mapper`锛歁yBatis XML
+- `src/main/resources/flash-activity.lua`锛氭椿鍔ㄤ笅鍗?Lua 鑴氭湰
+- `src/test/java`锛氭祴璇曚唬鐮?- `dianyouxuan.sql`锛氬垵濮嬪寲鏁版嵁搴撹剼鏈?
+## 鏈湴杩愯
+1. 鍑嗗 MySQL 涓?Redis銆?2. 瀵煎叆鏁版嵁搴撹剼鏈細`dianyouxuan.sql`銆?3. 淇敼鏈湴閰嶇疆锛歚src/main/resources/application.yaml`銆?4. 鍚姩搴旂敤锛歚mvn spring-boot:run`锛堟垨 IDE 杩愯 `DianYouXuanCampusApplication`锛夈€?
+## Redis Stream 鍒濆鍖栵紙棣栨锛?鑻ュ嚭鐜版秷璐圭粍涓嶅瓨鍦ㄦ姤閿欙紝璇锋墽琛岋細
 
-视频地址:
-- [黑马程序员Redis入门到实战教程，深度透析redis底层原理+redis分布式锁+企业解决方案+redis实战](https://www.bilibili.com/video/BV1cr4y1671t)
-- [https://www.bilibili.com/video/BV1cr4y1671t](https://www.bilibili.com/video/BV1cr4y1671t)
-  - P24起 实战篇
-
-## 1.下载
-克隆完整项目
-```git
-git clone https://github.com/cs001020/hmdp.git
-```
-切换分支
-```git
-git checkout init
-```
-
-## 2.常见问题
-部分同学直接使用了master分支项目来启动，控制台会一直报错:
-```
-NOGROUP No such key 'stream.orders' or consumer group 'g1' in XREADGROUP with GROUP option
-```
-这是因为我们完整版代码会尝试访问Redis，连接Redis的Stream。建议同学切换到init分支来开发，如果一定要运行master分支，请先在Redis运行一下命令：
 ```text
-XGROUP CREATE stream.orders g1 $ MKSTREAM
+XGROUP CREATE stream.campus.orders g1 $ MKSTREAM
 ```
+
+
